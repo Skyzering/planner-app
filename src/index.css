@@ -1,0 +1,140 @@
+:root {
+  /* Vibrant Planner Palette */
+  --c-blue-light: #2bb5ff;   /* Lazer */
+  --c-teal: #1cd4c8;         /* Ciano */
+  --c-green: #90ee90;        /* Verde */
+  --c-orange: #ff7f3f;       /* Laranja */
+  --c-yellow: #ffb703;       /* Amarelo */
+  --c-pink: #ff1f5a;         /* Rosa */
+  --c-purple: #c48bfc;       /* Lilás */
+  --c-red: #ff3333;          /* Vermelho */
+  --c-gray: #7d8590;         /* Cinza */
+  --c-dark-blue: #0b5394;    /* Azul Escuro */
+  --c-light-green: #00ff73;  /* Verde Claro */
+  --c-dark-purple: #741b47;  /* Roxo Escuro */
+  
+  --text-dark: #121212;
+  --text-light: #f5f5f5;
+  
+  --base: #060608;
+  --mantle: rgba(18, 18, 22, 0.4);
+  --surface0: rgba(30, 30, 35, 0.5);
+  --surface1: rgba(45, 45, 52, 0.6);
+  --border-glass: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--base);
+  color: var(--text-light);
+  min-height: 100vh;
+  margin: 0;
+  /* Cyber dynamic radial background */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(43, 181, 255, 0.03), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(255, 31, 90, 0.03), transparent 25%);
+  background-attachment: fixed;
+}
+
+/* Typography styles inside App */
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Glass & Neon Utitlities */
+.pill-card {
+  border-radius: 9999px;
+  padding: 8px 16px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  box-shadow: inset 0 -2px 10px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pill-card:hover {
+  transform: scale(1.03) translateY(-2px);
+  filter: brightness(1.15);
+  box-shadow: 0 8px 15px var(--glow-color, rgba(255,255,255,0.1));
+}
+
+@keyframes cyberPulse {
+  0% { box-shadow: 0 0 5px var(--glow-color), inset 0 -2px 10px rgba(0,0,0,0.15); border-left: 4px solid #fff; }
+  50% { box-shadow: 0 0 25px var(--glow-color), inset 0 -2px 10px rgba(0,0,0,0.15); border-left: 4px solid #fff; }
+  100% { box-shadow: 0 0 5px var(--glow-color), inset 0 -2px 10px rgba(0,0,0,0.15); border-left: 4px solid #fff; }
+}
+
+.live-pulse {
+  animation: cyberPulse 2s infinite ease-in-out;
+  transform: scale(1.02);
+  z-index: 10;
+}
+
+.glass-panel {
+  background: var(--surface0);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--surface1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--text-light);
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  background: rgba(20, 20, 25, 0.8);
+  border: 1px solid var(--border-glass);
+  color: var(--text-light);
+  padding: 10px 14px;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--c-blue-light);
+  background: rgba(30, 30, 35, 0.9);
+}
+
+/* Layout */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
